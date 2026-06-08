@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <div id="auth-container">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button id="auth-login-tab" class="auth-tab active">Вход</button>
+                    <button id="auth-register-tab" class="auth-tab">Регистрация</button>
+                </div>
+                <div id="login-panel" class="auth-panel">
+                    <input type="text" id="login-username" placeholder="Логин">
+                    <input type="password" id="login-password" placeholder="Пароль">
+                    <button id="login-btn">Войти</button>
+                </div>
+                <div id="register-panel" class="auth-panel" style="display: none;">
+                    <input type="text" id="reg-username" placeholder="Логин">
+                    <input type="text" id="reg-fullname" placeholder="Полное имя">
+                    <input type="password" id="reg-password" placeholder="Пароль">
+                    <select id="reg-role">
+                        <option value="Аналитик">Аналитик</option>
+                        <option value="ML-инженер">ML-инженер</option>
+                        <option value="Data-инженер">Data-инженер</option>
+                    </select>
+                    <button id="register-btn">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tasks-container" style="display: none;">
+            <div class="header">
+                <h2>Task Manager</h2>
+                <button id="logout-btn">Выйти</button>
+            </div>
+            <div class="tabs">
+                <button id="tab-tasks" class="tab-btn active">Список задач</button>
+                <button id="tab-create" class="tab-btn">Создать задачу</button>
+                <button id="tab-profile" class="tab-btn">Личный кабинет</button>
+                <button id="tab-users" class="tab-btn" style="display: none;">Зарегистрированные пользователи</button>
+            </div>
+            <div id="tasks-panel" class="tab-panel">
+                <div class="filters">
+                    <label>ID исполнителя:</label>
+                    <input type="number" id="filter-assignee-id" placeholder="ID">
+                    <label>Фильтр по роли:</label>
+                    <select id="filter-role">
+                        <option value="">Все</option>
+                        <option value="Аналитик">Аналитик</option>
+                        <option value="ML-инженер">ML-инженер</option>
+                        <option value="Data-инженер">Data-инженер</option>
+                    </select>
+                    <label>Фильтр по статусу:</label>
+                    <select id="filter-status">
+                        <option value="">Все</option>
+                        <option value="Ожидает">Ожидает</option>
+                        <option value="Выполняется">Выполняется</option>
+                        <option value="Завершено">Завершено</option>
+                    </select>
+                    <label>Сортировка:</label>
+                    <select id="sort-by">
+                        <option value="created_at">Дата создания</option>
+                        <option value="deadline">Дедлайн</option>
+                        <option value="priority">Приоритет</option>
+                    </select>
+                    <select id="sort-order">
+                        <option value="asc">По возрастанию</option>
+                        <option value="desc">По убыванию</option>
+                    </select>
+                    <button id="apply-filters">Применить</button>
+                </div>
+                <div id="task-list"></div>
+            </div>
+            <div id="create-panel" class="tab-panel" style="display: none;">
+                <div class="create-task">
+                    <h3>Новая задача</h3>
+                    <input type="text" id="task-title" placeholder="Заголовок">
+                    <textarea id="task-desc" placeholder="Описание"></textarea>
+                    <div style="margin-bottom: 10px;">
+                        <div style="display: flex; gap: 20px;">
+                            <div style="flex: 1;">
+                                <label>Дедлайн (дата):</label><br>
+                                <input type="date" id="task-deadline-date" style="width: 100%;">
+                            </div>
+                            <div style="flex: 1;">
+                                <label>Дедлайн (время):</label><br>
+                                <input type="time" id="task-deadline-time" value="00:00" style="width: 100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <label>Приоритет:</label><br>
+                        <select id="task-priority">   <!-- Удалён style="width: 100%;" -->
+                            <option value="Низкий">Низкий</option>
+                            <option value="Средний" selected>Средний</option>
+                            <option value="Высокий">Высокий</option>
+                        </select>
+                    </div>
+                    <div id="roles-container">
+                        <label>Роли (нажмите для выбора/снятия):</label>
+                        <div id="role-buttons">
+                            <button type="button" class="role-btn" data-role="Аналитик">Аналитик</button>
+                            <button type="button" class="role-btn" data-role="ML-инженер">ML-инженер</button>
+                            <button type="button" class="role-btn" data-role="Data-инженер">Data-инженер</button>
+                        </div>
+                        <div>Выбранные роли: <span id="selected-roles"></span></div>
+                        <input type="hidden" id="task-roles" value="">
+                    </div>
+                    <div id="assignee-container" style="display: none;">
+                        <label>Назначить исполнителей (только админ):</label>
+                        <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+                            <select id="assignee-select" style="flex: 1;">
+                                <option value="">Выберите пользователя</option>
+                            </select>
+                            <button type="button" id="add-assignee-btn" style="background: #17a2b8;">Добавить</button>
+                        </div>
+                        <div id="selected-assignees-list" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;"></div>
+                        <input type="hidden" id="task-assignee-ids" value="">
+                    </div>
+                    <button id="create-task-btn">Создать</button>
+                </div>
+            </div>
+            <div id="profile-panel" class="tab-panel" style="display: none;">
+                <h3>Личный кабинет</h3>
+                <p><strong>Ваш ID:</strong> <span id="profile-id"></span></p>
+                <p><strong>Полное имя:</strong> <span id="profile-fullname"></span></p>
+                <p><strong>Роль:</strong> <span id="profile-role"></span></p>
+            </div>
+            <div id="users-panel" class="tab-panel" style="display: none;">
+                <h3>Зарегистрированные пользователи</h3>
+                <table id="users-table">
+                    <thead>
+                        <tr><th>ID</th><th>Логин</th><th>Полное имя</th><th>Роль</th></tr>
+                    </thead>
+                    <tbody id="users-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

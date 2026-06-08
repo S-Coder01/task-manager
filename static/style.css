@@ -1,0 +1,268 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { background: #f0f2f5; margin: 0; padding: 20px; }
+#app { max-width: 1200px; margin: 0 auto; }
+
+/* Стили для карточки аутентификации с вкладками */
+.auth-card { background: white; max-width: 400px; margin: 50px auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #ddd; }
+.auth-tab { background: none; border: none; padding: 8px 16px; font-size: 1rem; cursor: pointer; color: #666; }
+.auth-tab.active { color: #0066cc; border-bottom: 2px solid #0066cc; font-weight: bold; }
+.auth-panel input, .auth-panel select, .auth-panel button { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+.auth-panel button { background: #0066cc; color: white; border: none; cursor: pointer; }
+.auth-panel button:hover { background: #0052a3; }
+
+/* Стили для основной панели задач */
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+#logout-btn { background: #dc3545; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+#logout-btn:hover { background: #c82333; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #ddd; }
+.tab-btn { background: none; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; color: #666; }
+.tab-btn.active { color: #0066cc; border-bottom: 2px solid #0066cc; font-weight: bold; }
+.tab-panel { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+/* Фильтры – поле ID растягивается, кнопка прижата вправо */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.filters label {
+    margin: 0;
+}
+.filters select, .filters input, .filters button {
+    margin: 0;
+    padding: 6px 8px;
+}
+#filter-assignee-id {
+    width: 80px;
+    flex-grow: 1;
+}
+#apply-filters {
+    width: 140px;
+    margin-left: auto;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#apply-filters:hover {
+    background-color: #0052a3;
+}
+
+/* Форма создания задачи – выравнивание отступов и размеры полей */
+.create-task { background: transparent; padding: 0; margin-bottom: 20px; }
+.create-task h3,
+.create-task label {
+    margin-left: 5px;
+}
+.create-task input, 
+.create-task textarea, 
+.create-task select, 
+.create-task button { 
+    margin: 10px 5px; 
+    padding: 8px; 
+}
+/* Заголовок и приоритет – ширина 50% */
+.create-task input[type="text"],
+.create-task select {
+    width: calc(50% - 10px);
+}
+/* Поля даты и времени – ширина задаётся через flex-контейнер в HTML */
+.create-task input[type="date"],
+.create-task input[type="time"] {
+    width: 100%;
+}
+/* Текстовая область – ширина с отступом слева, без отступа справа */
+.create-task textarea { 
+    width: calc(100% - 5px);
+    margin-right: 0;
+    resize: vertical;
+}
+.create-task button { background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.create-task button:hover { background: #218838; }
+
+/* Блок ролей – точное выравнивание */
+#roles-container {
+    margin-left: 0;
+}
+#roles-container label,
+#roles-container > div:not(#role-buttons) {
+    margin-left: 5px;
+}
+#role-buttons {
+    display: flex;
+    gap: 8px;
+    margin-left: 0;
+}
+.role-btn {
+    margin: 0;
+    padding: 5px 10px;
+    background: #6c757d;
+    color: white;
+    border-radius: 20px;
+    font-size: 0.9em;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.role-btn.selected { background: #dc3545; }
+.role-btn.selected:hover { background: #dc3545; }
+.role-btn:not(.selected):hover { background: #28a745; }
+.role-btn:disabled { opacity: 0.5; cursor: not-allowed; background: #6c757d; }
+
+/* Стили для выбора исполнителей (админ) */
+#assignee-container {
+    margin-top: 10px;
+}
+#assignee-select {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+#add-assignee-btn {
+    background: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+#add-assignee-btn:hover {
+    background: #138496;
+}
+.assignee-tag {
+    background: #e2e3e5;
+    padding: 4px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9em;
+}
+.assignee-tag button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: #dc3545;
+    font-size: 1.1em;
+    padding: 0 4px;
+}
+.assignee-tag button:hover {
+    color: #a71d2a;
+}
+
+/* Карточки задач */
+.task-card { background: #f8f9fa; border-left: 6px solid #0066cc; padding: 15px; margin-bottom: 15px; border-radius: 10px; }
+.task-card.task-pending { border-left-color: #ffc107; }
+.task-card.task-in-progress { border-left-color: #17a2b8; background-color: #e1f5fe; }
+.task-card.task-completed { border-left-color: #28a745; background-color: #f1f8e9; }
+
+.task-title { font-size: 1.2em; font-weight: bold; margin-bottom: 8px; }
+.task-meta { color: #555; font-size: 0.85em; margin: 8px 0; }
+.task-meta div { margin: 4px 0; }
+.task-desc { margin: 10px 0 15px 0; }
+.task-actions button { margin-right: 8px; padding: 6px 12px; background: #17a2b8; color: white; border: none; border-radius: 5px; cursor: pointer; }
+.task-actions button:hover { background: #138496; }
+.task-actions .delete { background: #dc3545; }
+.task-actions .delete:hover { background: #c82333; }
+
+/* Контейнер для списка исполнителей (чипов) – увеличенное расстояние между ними */
+.assignees-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+/* Блок комментариев */
+.comments-section {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-top: 1px solid #dee2e6;
+    padding-top: 10px;
+}
+.comments-list {
+    margin-bottom: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.comment-item {
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    border-left: 3px solid #17a2b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+.comment-author {
+    font-weight: bold;
+    color: #0056b3;
+    margin-right: 8px;
+}
+.comment-text {
+    flex: 1;
+    word-break: break-word;
+}
+.delete-comment {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 0 4px;
+    line-height: 1;
+}
+.delete-comment:hover {
+    color: #a71d2a;
+}
+.add-comment {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+.comment-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: inherit;
+}
+.add-comment-btn {
+    align-self: flex-start;
+    background: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+.add-comment-btn:hover {
+    background: #138496;
+}
+
+/* Таблица пользователей */
+#users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#users-table th, #users-table td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+#users-table th {
+    background-color: #f2f2f2;
+}

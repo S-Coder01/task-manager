@@ -1,0 +1,21 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.env
+*.log
+.pytest_cache/
+.gitignore
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+LICENSE
+.gitattributes
+
+# Тесты и вспомогательные скрипты
+tests/
+scripts/
+
+# Документация (не нужна в образе)
+*.md
